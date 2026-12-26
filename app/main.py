@@ -191,6 +191,13 @@ def index() -> FileResponse:
     return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
 
 
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    with connection() as db:
+        db.execute("SELECT 1").fetchone()
+    return {"status": "ok", "service": "mcci-connect"}
+
+
 @app.post("/api/session")
 def login(data: Login, request: Request, response: Response) -> dict[str, Any]:
     # A custom header and JSON request cannot be sent cross-origin by a browser without CORS.
