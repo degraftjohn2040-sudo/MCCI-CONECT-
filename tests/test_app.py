@@ -33,6 +33,12 @@ def login(client, role="owner", password=PASSWORD):
     )
 
 
+def test_health_endpoint_reports_database_status(client):
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "service": "mcci-connect"}
+
+
 def test_authentication_csrf_logout_and_audit(client):
     assert client.get("/api/members").status_code == 401
     assert client.post("/api/session", json={"email": "x@y", "password": "x"}).status_code == 403
